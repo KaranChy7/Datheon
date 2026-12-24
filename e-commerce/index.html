@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northside Store</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <div class="brand">Northside Store</div>
+    <input id="search" type="search" placeholder="Search products" aria-label="Search products">
+    <button id="cartButton" type="button">Cart <span id="badge" hidden></span></button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <h1>Shop the collection</h1>
+  <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+  <p class="note">Demo store with sample products.</p>
+  <div id="status" role="status"></div>
+  <div id="grid"></div>
+</main>
+<footer class="wrap">Electronics and high-top photos: Alexandru Acea, Derick David, Kelly Sikkema, Juan Gomez, Oscar Ivan Esquivel Arteaga, Patrick Brinksma, Eniko Kis, Brandi Redd, Vincent Botta, Florian Olivo, Mitch Lensink (Unsplash, from Vendure sample data). Other clothing images: Saleor sample data, BSD 3-Clause.</footer>
+
+<dialog id="drawer" aria-labelledby="cartTitle">
+  <div class="head"><h2 id="cartTitle">Your cart</h2><button type="button" data-close>Close</button></div>
+  <ul id="items"></ul>
+  <div class="summary">
+    <div id="totals"></div>
+    <button type="button" class="primary wide" id="checkoutButton">Checkout</button>
+  </div>
+</dialog>
+
+<dialog id="checkout" aria-labelledby="checkoutTitle">
+  <div class="head"><h2 id="checkoutTitle">Checkout</h2><button type="button" data-close>Close</button></div>
+  <form class="inner" id="form">
+    <p class="note">Demo checkout: no payment is taken and nothing is sent.</p>
+    <label>Full name<input name="name" autocomplete="name" required pattern=".*\S.*"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Shipping address<input name="address" autocomplete="street-address" required pattern=".*\S.*"></label>
+    <div id="checkoutTotals"></div>
+    <button class="primary wide">Place order</button>
+  </form>
+  <div class="inner" id="confirmation" hidden></div>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/checkout.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
