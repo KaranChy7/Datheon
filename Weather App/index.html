@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkyCast | Live Weather Telemetry</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="backgrounds" aria-hidden="true"><div class="bg default active"></div></div>
+
+<main>
+  <header>
+    <h1>SkyCast</h1>
+    <div>
+      <button type="button" id="unitBtn">Switch to °F</button>
+      <button type="button" id="keyBtn">API key</button>
+    </div>
+  </header>
+
+  <section class="card key-panel" id="keyPanel" hidden>
+    <p>Paste your free <a href="https://openweathermap.org/api" target="_blank" rel="noopener">OpenWeatherMap</a> API key. It is saved only in this browser.</p>
+    <form id="keyForm">
+      <input id="keyInput" type="password" placeholder="API key" autocomplete="off" aria-label="API key" required>
+      <button type="submit">Save</button>
+    </form>
+  </section>
+
+  <form id="searchForm" role="search">
+    <input id="cityInput" type="search" placeholder="Search a city, e.g. Kathmandu or Paris, FR" aria-label="City name" autocomplete="off">
+    <button type="submit" id="searchBtn">Search</button>
+  </form>
+
+  <div class="card status" id="loading" role="status" hidden>
+    <div class="spinner"></div><span>Fetching weather…</span>
+  </div>
+  <div class="card error" id="error" role="alert" hidden></div>
+
+  <div id="results" aria-live="polite" hidden>
+    <section class="card current" id="current"></section>
+    <section class="metrics" id="metrics" aria-label="Current metrics"></section>
+    <h2>5-day forecast</h2>
+    <section class="forecast" id="forecast"></section>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
